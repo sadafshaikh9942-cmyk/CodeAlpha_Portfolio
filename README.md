@@ -94,7 +94,7 @@ My design approach focuses on:
 
 ## 📬 Let's Connect
 
-**Email:** sadafmadeit@gmail.com
+**Email:** sadafshaikh9927@gmail.com
 
 **Instagram:** [@sadafmade.it](https://www.instagram.com/sadafmade.it/)
 
