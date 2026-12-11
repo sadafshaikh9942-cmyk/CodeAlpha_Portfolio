@@ -1,210 +1,217 @@
-/* =========================================================
-   SADAF SHAIKH — CYBER LIME PORTFOLIO INTERACTIONS
-   ========================================================= */
+/* SADAF SHAIKH — CYBER LIME PORTFOLIO + DARK CINEMA INTRO */
 
-const pageLoader = document.getElementById("pageLoader");
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 const navbar = document.querySelector(".navbar");
-const pageProgress = document.getElementById("pageProgress");
-const cursorGlow = document.getElementById("cursorGlow");
-const particleCanvas = document.getElementById("particleCanvas");
 const year = document.getElementById("year");
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const intro = document.getElementById("cinemaIntro");
+const enterButton = document.getElementById("enterExperience");
+const skipButton = document.getElementById("skipIntro");
+const soundButton = document.getElementById("cinemaSound");
+const soundLabel = document.getElementById("cinemaSoundLabel");
 
-/* Page loader */
-window.addEventListener("load", () => {
-  window.setTimeout(() => pageLoader?.classList.add("is-hidden"), 350);
+let ambientContext = null;
+let ambientNodes = [];
+let ambientEnabled = false;
+
+/* Create a subtle ambient drone locally with Web Audio.
+   No music file or external audio download is required. */
+function startAmbientSound() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) {
+    soundLabel.textContent = "AUDIO NOT SUPPORTED";
+    return;
+  }
+
+  try {
+    ambientContext = ambientContext || new AudioContextClass();
+
+    if (ambientContext.state === "suspended") {
+      ambientContext.resume();
+    }
+
+    const master = ambientContext.createGain();
+    master.gain.setValueAtTime(0.0001, ambientContext.currentTime);
+    master.gain.exponentialRampToValueAtTime(
+      0.045,
+      ambientContext.currentTime + 2.2
+    );
+    master.connect(ambientContext.destination);
+
+    const low = ambientContext.createOscillator();
+    low.type = "sine";
+    low.frequency.value = 55;
+
+    const mid = ambientContext.createOscillator();
+    mid.type = "sine";
+    mid.frequency.value = 82.41;
+
+    const lowGain = ambientContext.createGain();
+    lowGain.gain.value = 0.72;
+
+    const midGain = ambientContext.createGain();
+    midGain.gain.value = 0.18;
+
+    low.connect(lowGain).connect(master);
+    mid.connect(midGain).connect(master);
+
+    low.start();
+    mid.start();
+
+    ambientNodes = [master, low, mid, lowGain, midGain];
+    ambientEnabled = true;
+
+    soundButton.classList.add("is-playing");
+    soundButton.setAttribute("aria-pressed", "true");
+    soundLabel.textContent = "AMBIENT SOUND ON";
+  } catch (error) {
+    soundLabel.textContent = "AUDIO UNAVAILABLE";
+    console.warn("Ambient audio could not start:", error);
+  }
+}
+
+function stopAmbientSound() {
+  if (ambientContext && ambientNodes.length) {
+    const master = ambientNodes[0];
+
+    try {
+      master.gain.cancelScheduledValues(ambientContext.currentTime);
+      master.gain.setTargetAtTime(
+        0.0001,
+        ambientContext.currentTime,
+        0.18
+      );
+
+      window.setTimeout(() => {
+        ambientNodes.slice(1, 3).forEach((node) => {
+          try {
+            node.stop();
+          } catch (_) {}
+        });
+
+        ambientNodes = [];
+      }, 850);
+    } catch (_) {}
+  }
+
+  ambientEnabled = false;
+  soundButton.classList.remove("is-playing");
+  soundButton.setAttribute("aria-pressed", "false");
+  soundLabel.textContent = "AMBIENT SOUND OFF";
+}
+
+soundButton.addEventListener("click", () => {
+  if (ambientEnabled) {
+    stopAmbientSound();
+  } else {
+    startAmbientSound();
+  }
 });
-window.setTimeout(() => pageLoader?.classList.add("is-hidden"), 1800);
 
-/* Footer year */
-if (year) year.textContent = new Date().getFullYear();
+/* Cinematic dust particles */
+const particleHost = document.getElementById("cinemaParticles");
+
+if (particleHost) {
+  const particleCount = window.matchMedia("(max-width: 700px)").matches
+    ? 18
+    : 32;
+
+  for (let i = 0; i < particleCount; i += 1) {
+    const particle = document.createElement("i");
+
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.setProperty("--duration", `${9 + Math.random() * 13}s`);
+    particle.style.setProperty("--delay", `${-Math.random() * 18}s`);
+    particle.style.opacity = `${0.2 + Math.random() * 0.45}`;
+
+    particleHost.appendChild(particle);
+  }
+}
+
+/* Intro transition */
+function enterPortfolio() {
+  if (!intro || intro.classList.contains("is-leaving")) {
+    return;
+  }
+
+  intro.classList.add("is-leaving");
+  document.body.classList.remove("intro-locked");
+
+  window.setTimeout(() => {
+    intro.hidden = true;
+    window.scrollTo({ top: 0, behavior: "instant" });
+
+    document.querySelector(".hero-copy")?.classList.add("revealed");
+    document.querySelector(".hero-stage")?.classList.add("revealed");
+  }, 1200);
+}
+
+enterButton.addEventListener("click", enterPortfolio);
+skipButton.addEventListener("click", enterPortfolio);
 
 /* Mobile navigation */
-function closeMenu() {
-  navLinks?.classList.remove("open");
-  menuToggle?.setAttribute("aria-expanded", "false");
-  menuToggle?.setAttribute("aria-label", "Open navigation");
-  document.body.classList.remove("menu-open");
-}
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
 
-menuToggle?.addEventListener("click", () => {
-  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-  navLinks?.classList.toggle("open", !isOpen);
-  document.body.classList.toggle("menu-open", !isOpen);
-});
-
-navLinks?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", closeMenu);
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMenu();
-});
-
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 760) closeMenu();
-});
-
-/* Scroll effects: navbar, progress and active section */
-const sectionLinks = [...document.querySelectorAll(".nav-link")];
-const sections = sectionLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
-
-function updateScrollUI() {
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-
-  if (pageProgress) pageProgress.style.width = `${progress}%`;
-  navbar?.classList.toggle("scrolled", window.scrollY > 24);
-
-  let currentId = "home";
-  sections.forEach((section) => {
-    if (window.scrollY >= section.offsetTop - 180) currentId = section.id;
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    document.body.classList.toggle("menu-open", isOpen);
   });
 
-  sectionLinks.forEach((link) => {
-    const isActive = link.getAttribute("href") === `#${currentId}`;
-    link.classList.toggle("active", isActive);
-  });
-}
-
-window.addEventListener("scroll", updateScrollUI, { passive: true });
-window.addEventListener("resize", updateScrollUI);
-updateScrollUI();
-
-/* Scroll reveal */
-const revealItems = document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window && !prefersReducedMotion) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("revealed");
-        observer.unobserve(entry.target);
-      }
+  document.querySelectorAll(".nav-links a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("menu-open");
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-
-  revealItems.forEach((item, index) => {
-    item.style.transitionDelay = `${Math.min(index % 4, 3) * 65}ms`;
-    revealObserver.observe(item);
   });
+}
+
+/* Navbar background on scroll */
+function updateNavbar() {
+  navbar?.classList.toggle("scrolled", window.scrollY > 40);
+}
+
+window.addEventListener("scroll", updateNavbar, { passive: true });
+updateNavbar();
+
+/* Automatically update footer year */
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
+
+/* Scroll reveal animation */
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  revealElements.forEach((element) => observer.observe(element));
 } else {
-  revealItems.forEach((item) => item.classList.add("revealed"));
-}
-
-/* Cursor glow */
-if (hasFinePointer && cursorGlow && !prefersReducedMotion) {
-  document.body.classList.add("has-pointer");
-  window.addEventListener("pointermove", (event) => {
-    cursorGlow.style.left = `${event.clientX}px`;
-    cursorGlow.style.top = `${event.clientY}px`;
-  }, { passive: true });
-}
-
-/* Magnetic buttons — subtle movement only */
-if (hasFinePointer && !prefersReducedMotion) {
-  document.querySelectorAll(".magnetic").forEach((button) => {
-    button.addEventListener("pointermove", (event) => {
-      const rect = button.getBoundingClientRect();
-      const x = event.clientX - rect.left - rect.width / 2;
-      const y = event.clientY - rect.top - rect.height / 2;
-      button.style.transform = `translate(${x * 0.07}px, ${y * 0.12 - 2}px)`;
-    });
-    button.addEventListener("pointerleave", () => {
-      button.style.transform = "";
-    });
+  revealElements.forEach((element) => {
+    element.classList.add("revealed");
   });
 }
 
-/* Project card tilt */
-if (hasFinePointer && !prefersReducedMotion) {
-  document.querySelectorAll("[data-tilt]").forEach((card) => {
-    const visual = card.querySelector(".project-visual");
-    if (!visual) return;
-
-    card.addEventListener("pointermove", (event) => {
-      const rect = visual.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      visual.style.transform = `perspective(900px) rotateX(${-y * 3}deg) rotateY(${x * 4}deg)`;
-    });
-
-    card.addEventListener("pointerleave", () => {
-      visual.style.transform = "";
-    });
-  });
-}
-
-/* Lightweight ambient particle field */
-if (particleCanvas && !prefersReducedMotion) {
-  const context = particleCanvas.getContext("2d");
-  let particles = [];
-  let width = 0;
-  let height = 0;
-  let animationFrame = 0;
-
-  function resizeCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    particleCanvas.width = Math.floor(width * ratio);
-    particleCanvas.height = Math.floor(height * ratio);
-    particleCanvas.style.width = `${width}px`;
-    particleCanvas.style.height = `${height}px`;
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    const count = Math.min(48, Math.floor((width * height) / 26000));
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      radius: Math.random() * 1.25 + 0.35,
-      speed: Math.random() * 0.18 + 0.035,
-      alpha: Math.random() * 0.35 + 0.12
-    }));
+/* Keyboard support for the opening screen */
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && intro && !intro.hidden) {
+    enterPortfolio();
   }
-
-  function drawParticles() {
-    context.clearRect(0, 0, width, height);
-    particles.forEach((particle) => {
-      particle.y -= particle.speed;
-      if (particle.y < -5) {
-        particle.y = height + 5;
-        particle.x = Math.random() * width;
-      }
-      context.beginPath();
-      context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      context.fillStyle = `rgba(194, 255, 88, ${particle.alpha})`;
-      context.fill();
-    });
-    animationFrame = window.requestAnimationFrame(drawParticles);
-  }
-
-  resizeCanvas();
-  drawParticles();
-  window.addEventListener("resize", resizeCanvas, { passive: true });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      window.cancelAnimationFrame(animationFrame);
-    } else {
-      drawParticles();
-    }
-  });
-}
-
-/* Prevent empty hash jumps if the user clicks the logo while already at top */
-document.querySelectorAll('a[href="#home"]').forEach((link) => {
-  link.addEventListener("click", () => {
-    if (window.location.hash === "#home") window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
-  });
 });
 
-console.log("Sadaf Shaikh Portfolio — Cyber Lime redesign loaded.");
+console.log(
+  "Sadaf Shaikh Portfolio — Dark Cinema / Cyber Lime Edition Loaded."
+);
