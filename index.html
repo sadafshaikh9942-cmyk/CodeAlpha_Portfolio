@@ -1,344 +1,765 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sadaf Shaikh — Frontend Developer & Creative Editor. Explore selected development and creative projects.">
   <meta name="theme-color" content="#080b08">
-  <title>Sadaf Shaikh — Frontend Developer & Creative Editor</title>
+
+  <title>Sadaf Shaikh | Frontend Developer & Creative Editor</title>
+
+  <meta name="description" content="The portfolio of Sadaf Shaikh — frontend developer and creative editor from Pune, India. Exploring code, creativity and digital experiences.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add("js");</script>
+
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
 </head>
+
 <body class="intro-locked">
 
-  <!-- DARK CINEMA INTRO -->
+  <!-- PAGE LOADER -->
+  <div class="loader" id="pageLoader">
+    <div class="loader-mark">S<span>.</span></div>
+    <div class="loader-track"><span></span></div>
+    <p>INITIALIZING EXPERIENCE</p>
+  </div>
+
+  <!-- CINEMATIC INTRO -->
   <section class="cinema-intro" id="cinemaIntro" aria-label="Portfolio introduction">
-    <div class="cinema-backdrop" aria-hidden="true">
-      <div class="cinema-vignette"></div>
-      <div class="cinema-grain"></div>
+
+    <div class="cinema-backdrop">
       <div class="cinema-light cinema-light-one"></div>
       <div class="cinema-light cinema-light-two"></div>
       <div class="cinema-horizon"></div>
       <div class="cinema-particles" id="cinemaParticles"></div>
     </div>
 
-    <div class="cinema-topline">
-      <span class="mono">SS. / PERSONAL PORTFOLIO</span>
-      <span class="cinema-top-status mono"><i></i> EXPERIENCE READY</span>
+    <div class="cinema-grain"></div>
+    <div class="cinema-vignette"></div>
+
+    <div class="cinema-topline mono">
+      <span>SADAF SHAikh / PORTFOLIO</span>
+      <span class="cinema-top-status">
+        <i></i> DIGITAL EXPERIENCE
+      </span>
     </div>
 
     <div class="cinema-content">
-      <p class="cinema-overline mono"><span>INDEPENDENT CREATOR</span><i></i><span>PUNE, INDIA</span></p>
-      <p class="cinema-pretitle">A PORTFOLIO BY</p>
-      <h1 class="cinema-name" aria-label="Sadaf Shaikh">
-        <span>SADAF</span><span class="cinema-name-last">SHAIKH<span class="cinema-period">.</span></span>
+
+      <div class="cinema-overline mono">
+        <i></i>
+        INDEPENDENT DIGITAL CREATOR
+        <i></i>
+      </div>
+
+      <p class="cinema-pretitle">WELCOME TO MY WORLD</p>
+
+      <h1 class="cinema-name">
+        <span>SADAF</span>
+        <span class="cinema-name-last">SHAIKH<span class="cinema-period">.</span></span>
       </h1>
-      <div class="cinema-rule"><span></span></div>
-      <p class="cinema-tagline">EVERY FRAME.<br><em>A NEW STORY.</em></p>
-      <p class="cinema-role mono">FRONTEND DEVELOPER <b>×</b> CREATIVE EDITOR</p>
+
+      <div class="cinema-rule">
+        <span></span>
+      </div>
+
+      <p class="cinema-tagline">
+        EVERY FRAME.<br>
+        <em>A NEW STORY.</em>
+      </p>
+
+      <p class="cinema-role">
+        FRONTEND DEVELOPER <b>×</b> CREATIVE EDITOR
+      </p>
 
       <button class="cinema-enter" id="enterExperience" type="button">
-        <span class="cinema-enter-label">ENTER EXPERIENCE</span>
-        <span class="cinema-enter-arrow" aria-hidden="true">↗</span>
+        ENTER EXPERIENCE
+        <span class="cinema-enter-arrow">↗</span>
+      </button>
+
+    </div>
+
+    <div class="cinema-bottomline mono">
+      <span>PORTFOLIO / 2026</span>
+      <span>PUNE, INDIA</span>
+      <button class="cinema-skip" id="skipIntro" type="button">
+        SKIP INTRO ↗
       </button>
     </div>
 
-    <div class="cinema-bottomline">
-      <span class="mono">DESIGN / CODE / STORY</span>
-      <button class="cinema-sound" id="cinemaSound" type="button" aria-pressed="false">
-        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span id="cinemaSoundLabel">AMBIENT SOUND OFF</span>
-      </button>
-      <button class="cinema-skip mono" id="skipIntro" type="button">SKIP INTRO ↗</button>
-    </div>
   </section>
 
+  <!-- BACKGROUND EFFECTS -->
   <div class="page-progress" id="pageProgress"></div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+  <canvas class="particle-canvas" id="particleCanvas"></canvas>
+  <div class="cursor-glow" id="cursorGlow"></div>
 
-  <div class="loader is-hidden" id="pageLoader" aria-label="Loading portfolio">
-    <div class="loader-mark">S<span>.</span></div>
-    <div class="loader-track"><span></span></div>
-    <p>INITIALIZING PORTFOLIO</p>
-  </div>
+  <!-- NAVIGATION -->
+  <header class="navbar">
 
-  <header class="navbar" id="top">
-    <a class="logo" href="#home" aria-label="Sadaf home">SADAF<span>.</span></a>
-
-    <button class="menu-toggle" id="menuToggle" type="button"
-      aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span>
-    </button>
+    <a href="#home" class="logo" aria-label="Sadaf home">
+      SADAF<span>.</span>
+    </a>
 
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+
       <a href="#home" class="nav-link active">Home</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#skills" class="nav-link">Skills</a>
       <a href="#projects" class="nav-link">Projects</a>
-      <a href="#contact" class="nav-cta">Let's talk <span>↗</span></a>
+      <a href="#contact" class="nav-link">Contact</a>
+
+      <a href="#contact" class="nav-cta">
+        LET'S TALK <span>↗</span>
+      </a>
+
     </nav>
+
+    <button class="menu-toggle" id="menuToggle"
+      type="button" aria-label="Toggle navigation"
+      aria-expanded="false" aria-controls="navLinks">
+      <span></span>
+      <span></span>
+    </button>
+
   </header>
 
   <main>
+
+    <!-- HERO SECTION -->
     <section class="hero section-shell" id="home">
+
       <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="status-dot"></span> FRONTEND DEVELOPER <i></i> CREATIVE EDITOR</div>
-        <p class="hero-kicker mono">INDEPENDENT CREATOR / PUNE, INDIA</p>
-        <h1>Ideas into<br>digital <span class="accent-word">experiences.</span></h1>
+
+        <p class="eyebrow">
+          <span class="status-dot"></span>
+          AVAILABLE FOR OPPORTUNITIES
+        </p>
+
+        <p class="hero-kicker mono">
+          INDEPENDENT CREATOR / PUNE, INDIA
+        </p>
+
+        <h1>
+          Building<br>
+          digital <span class="accent-word">things.</span>
+        </h1>
+
         <p class="hero-description">
-          I'm Sadaf Shaikh. I build thoughtful web experiences and create
-          visual stories through code, design and editing.
+          Hey, I'm Sadaf Shaikh. A frontend developer and creative editor
+          passionate about turning ideas into meaningful digital experiences.
+          I enjoy combining clean code, visual storytelling and creativity
+          to build things that stand out.
         </p>
 
         <div class="hero-actions">
-          <a class="button button-primary magnetic" href="#projects">Explore my work <span>↗</span></a>
-          <a class="button button-ghost magnetic" href="Sadaf_Shaikh_Resume.pdf" download>Download resume <span>↓</span></a>
+
+          <a href="#projects" class="button button-primary magnetic">
+            EXPLORE MY WORK <span>↗</span>
+          </a>
+
+          <a href="#contact" class="button button-ghost magnetic">
+            GET IN TOUCH <span>↗</span>
+          </a>
+
         </div>
 
-        <div class="hero-footnote">
-          <span><b>01</b> DESIGN WITH INTENTION</span>
-          <span><b>02</b> BUILD WITH PURPOSE</span>
+        <div class="hero-footnote mono">
+          <span><b>01</b> DEVELOPMENT</span>
+          <span><b>02</b> DESIGN</span>
+          <span><b>03</b> STORYTELLING</span>
         </div>
+
       </div>
 
+      <!-- HERO VISUAL -->
       <div class="hero-stage reveal">
+
         <div class="stage-orbit orbit-one"></div>
         <div class="stage-orbit orbit-two"></div>
+
         <div class="stage-cross cross-one"></div>
         <div class="stage-cross cross-two"></div>
 
-        <div class="terminal-card">
-          <div class="terminal-top">
-            <div class="terminal-dots"><i></i><i></i><i></i></div>
-            <span class="mono">SADAF / CREATIVE.DEV</span>
-            <span class="terminal-live mono">● LIVE</span>
-          </div>
-          <div class="terminal-body">
-            <p class="mono terminal-comment">// a little bit of everything</p>
-            <div class="terminal-symbol">S<span>.</span></div>
-            <div class="terminal-title">DEVELOPER<br><span>×</span> CREATOR</div>
-            <div class="terminal-divider"></div>
-            <div class="terminal-bottom">
-              <span class="mono">HTML / CSS / JS</span>
-              <span class="mono">FRAME 001 — 2026</span>
-            </div>
-          </div>
+        <div class="floating-chip chip-top">
+          <i class="chip-pulse"></i>
+          CREATIVE THINKING
         </div>
 
-        <div class="floating-chip chip-top"><span class="chip-pulse"></span> CREATIVE THINKING</div>
-        <div class="floating-chip chip-bottom mono">CODE <span>+</span> STORY</div>
-        <div class="stage-index mono">FIG. 01 — PERSONAL INTERFACE</div>
+        <div class="terminal-card">
+
+          <div class="terminal-top">
+            <div class="terminal-dots">
+              <i></i><i></i><i></i>
+            </div>
+
+            <span>SADAF / CREATIVE.DEV</span>
+            <span class="terminal-live">● LIVE</span>
+          </div>
+
+          <div class="terminal-body">
+
+            <p class="terminal-comment mono">
+              // turning imagination into reality
+            </p>
+
+            <div class="terminal-symbol">
+              S<span>.</span>
+            </div>
+
+            <h2 class="terminal-title">
+              THINK.<br>
+              <span>CREATE.</span><br>
+              BUILD.
+            </h2>
+
+            <div class="terminal-divider"></div>
+
+            <div class="terminal-bottom mono">
+              <span>CREATIVE DEVELOPMENT</span>
+              <span>FRAME 001 — 2026</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="floating-chip chip-bottom">
+          <span>✳</span> CODE + STORY
+        </div>
+
+        <p class="stage-index mono">FIG. 01 — PERSONAL INTERFACE</p>
+
       </div>
-      <a href="#about" class="scroll-cue mono"><span></span> SCROLL TO EXPLORE</a>
+
+      <a href="#about" class="scroll-cue mono">
+        <span></span> SCROLL TO EXPLORE
+      </a>
+
     </section>
 
+    <!-- ABOUT SECTION -->
     <section class="about section-shell section-line" id="about">
+
       <div class="section-label reveal">
-        <p class="eyebrow mono">01 / ABOUT ME</p>
-        <h2>Curiosity<br>meets <span>craft.</span></h2>
+        <p class="eyebrow mono">01 / WHO I AM</p>
+        <h2>A little<br>about <span>me.</span></h2>
       </div>
 
       <div class="about-main reveal">
-        <p class="about-lead">I like making digital things feel clear, useful and memorable.</p>
-        <p class="body-copy">
-          My interests sit at the intersection of frontend development and creative
-          storytelling. I enjoy building responsive interfaces, exploring how
-          technology can solve everyday problems, and shaping visuals that communicate
-          an idea without unnecessary noise.
+
+        <p class="about-lead">
+          I believe great digital experiences happen when
+          technology meets creativity.
         </p>
+
         <p class="body-copy">
-          Alongside development, I work on cinematic edits and digital content.
-          That creative perspective influences how I approach layout, motion,
-          detail and user experience.
+          I'm Sadaf Shaikh, a computer applications student from Pune,
+          India, with an interest in frontend development, creative editing
+          and digital experiences.
         </p>
-        <a href="#contact" class="inline-link">Have something in mind? <span>↗</span></a>
+
+        <p class="body-copy">
+          I enjoy experimenting with new technologies, building web projects
+          and finding creative ways to communicate ideas through visuals.
+          Whether it's writing code or editing a video, I love the process
+          of transforming a simple concept into something memorable.
+        </p>
+
+        <p class="body-copy">
+          I'm continuously learning, improving my skills and looking for
+          opportunities to work on projects that challenge my creativity.
+        </p>
+
+        <a href="#contact" class="inline-link">
+          LET'S CREATE SOMETHING <span>↗</span>
+        </a>
+
       </div>
 
-      <div class="about-stamp reveal" aria-label="Developer and creator">
-        <div class="stamp-ring">DEVELOPER • CREATOR • DEVELOPER • CREATOR •</div>
+      <div class="about-stamp reveal">
+        <div class="stamp-ring mono">CREATIVE • CURIOUS • CONSISTENT</div>
         <strong>S<span>.</span></strong>
-        <small>BASED IN<br>PUNE, INDIA</small>
+        <small>MADE WITH<br>INTENTION</small>
       </div>
+
     </section>
 
+    <!-- SKILLS SECTION -->
     <section class="skills section-shell section-line" id="skills">
-      <div class="section-heading-row reveal">
-        <div class="section-label">
-          <p class="eyebrow mono">02 / TOOLKIT</p>
-          <h2>My creative<br><span>toolbox.</span></h2>
+
+      <div class="section-heading-row">
+
+        <div class="section-label reveal">
+          <p class="eyebrow mono">02 / WHAT I DO</p>
+          <h2>Skills & <span>craft.</span></h2>
         </div>
-        <p class="section-intro">A growing set of tools I use to turn concepts into working experiences and visual stories.</p>
+
+        <p class="section-intro reveal">
+          A combination of technical knowledge, creative thinking
+          and a constant willingness to learn.
+        </p>
+
       </div>
 
       <div class="skills-grid">
+
         <article class="skill-panel reveal">
-          <span class="skill-index mono">01 / FRONTEND</span>
-          <h3>Interface<br>development</h3>
-          <p>Building responsive, accessible and interactive web interfaces.</p>
-          <div class="skill-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span></div>
+          <span class="skill-index mono">01 / DEVELOPMENT</span>
+          <h3>Frontend<br>Development</h3>
+          <p>Building responsive and interactive websites.</p>
+
+          <div class="skill-tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>React</span>
+          </div>
         </article>
+
         <article class="skill-panel reveal">
-          <span class="skill-index mono">02 / BACKEND</span>
-          <h3>Logic &<br>data</h3>
-          <p>Working with application foundations, server-side logic and databases.</p>
-          <div class="skill-tags"><span>Node.js</span><span>Express</span><span>Java</span><span>MySQL</span></div>
+          <span class="skill-index mono">02 / PROGRAMMING</span>
+          <h3>Programming<br>& Logic</h3>
+          <p>Exploring programming concepts and application development.</p>
+
+          <div class="skill-tags">
+            <span>Java</span>
+            <span>Python</span>
+            <span>MySQL</span>
+            <span>DBMS</span>
+          </div>
         </article>
+
         <article class="skill-panel reveal">
           <span class="skill-index mono">03 / CREATIVE</span>
-          <h3>Visual<br>storytelling</h3>
-          <p>Creating edits and visual content with an eye for rhythm and detail.</p>
-          <div class="skill-tags"><span>Video Editing</span><span>Cinematic Reels</span><span>Visual Storytelling</span></div>
+          <h3>Video<br>Editing</h3>
+          <p>Creating visual stories through editing and presentation.</p>
+
+          <div class="skill-tags">
+            <span>Reels</span>
+            <span>Storytelling</span>
+            <span>Transitions</span>
+            <span>Visuals</span>
+          </div>
         </article>
+
         <article class="skill-panel reveal">
-          <span class="skill-index mono">04 / WORKFLOW</span>
-          <h3>Build &<br>ship</h3>
-          <p>Organising projects, writing code and publishing work online.</p>
-          <div class="skill-tags"><span>VS Code</span><span>Git</span><span>GitHub</span><span>GitHub Pages</span></div>
+          <span class="skill-index mono">04 / DESIGN</span>
+          <h3>Creative<br>Design</h3>
+          <p>Exploring layouts, interfaces and digital aesthetics.</p>
+
+          <div class="skill-tags">
+            <span>UI Design</span>
+            <span>Layouts</span>
+            <span>Typography</span>
+            <span>Branding</span>
+          </div>
         </article>
+
       </div>
+
     </section>
 
+    <!-- PROJECTS SECTION -->
     <section class="projects section-shell section-line" id="projects">
-      <div class="section-heading-row projects-heading reveal">
-        <div class="section-label">
+
+      <div class="section-heading-row projects-heading">
+
+        <div class="section-label reveal">
           <p class="eyebrow mono">03 / SELECTED WORK</p>
-          <h2>Made with<br><span>curiosity.</span></h2>
+          <h2>Things I've <span>built.</span></h2>
         </div>
-        <p class="section-intro">A selection of development and creative projects. Each one represents a different way I like to learn, build and experiment.</p>
+
+        <p class="section-intro reveal">
+          A collection of experiments, ideas and projects
+          that represent my journey so far.
+        </p>
+
       </div>
 
       <div class="projects-grid">
-        <article class="project-card reveal" data-tilt>
+
+        <!-- PROJECT 01 -->
+        <article class="project-card reveal">
+
           <div class="project-visual attendance-visual">
+
             <div class="visual-grid"></div>
+
             <div class="dashboard-window">
-              <div class="window-head"><span></span><span></span><span></span><b>ATTENDANCE / DASHBOARD</b></div>
+
+              <div class="window-head">
+                <span></span><span></span><span></span>
+                <b>ATTENDANCE SYSTEM</b>
+              </div>
+
               <div class="dashboard-content">
-                <aside><strong>AS</strong><i></i><i></i><i></i></aside>
+
+                <aside>
+                  <strong>A.</strong>
+                  <i></i><i></i><i></i>
+                </aside>
+
                 <div class="dashboard-main">
-                  <small>OVERVIEW</small><b>Attendance Dashboard</b>
-                  <div class="dashboard-stats"><i></i><i></i><i></i></div>
-                  <div class="dashboard-lines"><i></i><i></i><i></i><i></i></div>
+                  <small>STUDENT DASHBOARD</small>
+                  <b>Attendance Overview</b>
+
+                  <div class="dashboard-stats">
+                    <i></i><i></i><i></i>
+                  </div>
+
+                  <div class="dashboard-lines">
+                    <i></i><i></i><i></i>
+                  </div>
                 </div>
+
+              </div>
+
+            </div>
+
+            <span class="visual-caption mono">ACADEMIC MANAGEMENT</span>
+            <span class="project-number mono">01</span>
+
+          </div>
+
+          <div class="project-details">
+
+            <div class="project-meta mono">
+              <span>WEB APPLICATION</span>
+              <span class="project-status built">PROJECT</span>
+            </div>
+
+            <h3>Student Attendance System</h3>
+
+            <p>
+              A student attendance management project designed to
+              organize student records and simplify attendance tracking.
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Database</span>
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- PROJECT 02 -->
+        <article class="project-card reveal">
+
+          <div class="project-visual aura-visual">
+
+            <div class="aura-halo"></div>
+            <div class="aura-core"></div>
+
+            <div class="aura-window">
+              <span class="mono">AURA / INTELLIGENCE</span>
+
+              <strong>
+                THINK<br>
+                <span>BEYOND.</span>
+              </strong>
+
+              <div class="aura-prompt">
+                <span>Ask something...</span>
+                <b>↗</b>
               </div>
             </div>
-            <span class="project-number mono">01</span>
-            <span class="visual-caption mono">SYSTEM / 001</span>
-          </div>
-          <div class="project-details">
-            <div class="project-meta"><span>WEB DEVELOPMENT</span><span class="project-status built">BUILT</span></div>
-            <h3>Online Attendance System</h3>
-            <p>A web-based attendance management project designed to organise student attendance records through a simple interface.</p>
-            <div class="project-tags"><span>HTML</span><span>CSS</span><span>DBMS</span></div>
-          </div>
-        </article>
 
-        <article class="project-card reveal" data-tilt>
-          <div class="project-visual aura-visual">
-            <div class="aura-halo"></div><div class="aura-core"></div>
-            <div class="aura-window">
-              <span class="mono">AURA / AI</span>
-              <strong>Think beyond<br>the ordinary<span>.</span></strong>
-              <div class="aura-prompt">Ask AURA anything <b>↗</b></div>
-            </div>
+            <span class="visual-caption mono">AI POWERED EXPERIENCE</span>
             <span class="project-number mono">02</span>
-            <span class="visual-caption mono">INTELLIGENCE / 002</span>
+
           </div>
+
           <div class="project-details">
-            <div class="project-meta"><span>AI WEB APPLICATION</span><span class="project-status nearly">NEARLY COMPLETED</span></div>
+
+            <div class="project-meta mono">
+              <span>AI PROJECT</span>
+              <span class="project-status progress">IN DEVELOPMENT</span>
+            </div>
+
             <h3>AURA AI</h3>
-            <p>An AI-powered web application with a React frontend and Express backend. The core application foundation is in place.</p>
-            <div class="project-tags"><span>React</span><span>JavaScript</span><span>Express</span><span>CSS</span></div>
+
+            <p>
+              An AI-powered web application experiment focused on
+              creating a clean interface for interacting with artificial
+              intelligence.
+            </p>
+
+            <div class="project-tags">
+              <span>React</span>
+              <span>Vite</span>
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>AI</span>
+            </div>
+
           </div>
+
         </article>
 
-        <article class="project-card reveal" data-tilt>
+        <!-- PROJECT 03 -->
+        <article class="project-card reveal">
+
           <div class="project-visual meethalf-visual">
-            <div class="map-lines"></div><div class="route-path"></div>
-            <span class="map-marker marker-a">A</span><span class="map-marker marker-b">B</span>
-            <div class="meeting-card"><small>YOUR MEETING POINT</small><strong>Meet halfway.</strong><span>Find a convenient place together.</span></div>
+
+            <div class="map-lines"></div>
+            <div class="route-path"></div>
+
+            <div class="map-marker marker-a">A</div>
+            <div class="map-marker marker-b">B</div>
+
+            <div class="meeting-card">
+              <small>SMART MEETUP PLANNER</small>
+              <strong>MeetHalf.</strong>
+              <span>Find the middle. Meet halfway.</span>
+            </div>
+
+            <span class="visual-caption mono">LOCATION BASED PLANNING</span>
             <span class="project-number mono">03</span>
-            <span class="visual-caption mono">LOCATION / 003</span>
+
           </div>
+
           <div class="project-details">
-            <div class="project-meta"><span>MAP-BASED WEB APP</span><span class="project-status progress">IN PROGRESS</span></div>
+
+            <div class="project-meta mono">
+              <span>WEB APPLICATION</span>
+              <span class="project-status progress">IN DEVELOPMENT</span>
+            </div>
+
             <h3>MeetHalf</h3>
-            <p>A group meetup planner that explores convenient meeting points with map visualisation and route integration.</p>
-            <div class="project-tags"><span>React</span><span>Leaflet</span><span>Nominatim</span><span>Valhalla</span></div>
+
+            <p>
+              A location-based meetup planner concept that helps
+              people find a convenient meeting point between
+              multiple starting locations.
+            </p>
+
+            <div class="project-tags">
+              <span>React</span>
+              <span>Leaflet</span>
+              <span>JavaScript</span>
+              <span>Maps API</span>
+            </div>
+
           </div>
+
         </article>
 
-        <article class="project-card reveal" data-tilt>
+        <!-- PROJECT 04 -->
+        <article class="project-card reveal">
+
           <div class="project-visual sadaf-visual">
+
             <div class="sadaf-poster">
-              <small class="mono">STORIES / FRAMES / MOMENTS</small>
-              <strong>SADAF<br>MADE<span>.</span>IT</strong>
+              <small class="mono">CREATIVE STUDIO / PUNE</small>
+
+              <strong>
+                SADAF<br>
+                MADE<span>.</span>IT
+              </strong>
+
               <span class="poster-rule"></span>
-              <p class="mono">ONE FRAME AT A TIME.</p>
+
+              <p class="mono">EVERY FRAME. A NEW STORY.</p>
             </div>
+
+            <span class="visual-caption mono">CREATIVE BRAND IDENTITY</span>
             <span class="project-number mono">04</span>
-            <span class="visual-caption mono">CREATIVE / 004</span>
-          </div>
-          <div class="project-details">
-            <div class="project-meta"><span>CREATIVE PORTFOLIO</span><span class="project-status built">BUILT</span></div>
-            <h3>Sadafmade.it Portfolio</h3>
-            <p>A personal creative space showcasing video editing, cinematic reels, visual experiments and creator work.</p>
-            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Editing</span></div>
-          </div>
-        </article>
 
-        <article class="project-card project-card-wide reveal" data-tilt>
-          <div class="project-visual architecture-visual">
-            <div class="blueprint-sheet">
-              <div class="blueprint-top mono"><span>PORTFOLIO / ARCHITECTURE</span><span>05 — STUDY</span></div>
-              <div class="blueprint-drawing"><div class="blueprint-building"></div><div class="blueprint-measure"></div></div>
-              <strong>FORM<br>MEETS<br>FUNCTION.</strong>
-              <small class="mono">DESIGN • SPACE • DETAIL</small>
+          </div>
+
+          <div class="project-details">
+
+            <div class="project-meta mono">
+              <span>CREATIVE BRAND</span>
+              <span class="project-status built">ONGOING</span>
             </div>
-            <span class="project-number mono">05</span>
-            <span class="visual-caption mono">SPATIAL / 005</span>
+
+            <h3>Sadafmade.it</h3>
+
+            <p>
+              My creative editing identity focused on cinematic reels,
+              visual storytelling, social media content and creative
+              collaborations.
+            </p>
+
+            <div class="project-tags">
+              <span>Video Editing</span>
+              <span>Branding</span>
+              <span>Content Creation</span>
+              <span>Storytelling</span>
+            </div>
+
           </div>
-          <div class="project-details">
-            <div class="project-meta"><span>PORTFOLIO WEBSITE</span><span class="project-status built">BUILT</span></div>
-            <h3>Architecture Portfolio</h3>
-            <p>A portfolio website created to present architecture-focused work through design diaries, sketches, photography and visual storytelling.</p>
-            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>UI Design</span></div>
-          </div>
+
         </article>
+
+        <!-- PROJECT 05 -->
+        <article class="project-card project-card-wide reveal">
+
+          <div class="project-visual architecture-visual">
+
+            <div class="blueprint-sheet">
+
+              <div class="blueprint-top mono">
+                <span>ARCHITECTURAL PORTFOLIO</span>
+                <span>2026</span>
+              </div>
+
+              <div class="blueprint-drawing">
+                <div class="blueprint-building"></div>
+                <div class="blueprint-measure"></div>
+              </div>
+
+              <strong>
+                DESIGN<br>
+                DIARIES.
+              </strong>
+
+              <small class="mono">SPACE / FORM / IDEAS</small>
+
+            </div>
+
+            <span class="project-number mono">05</span>
+
+          </div>
+
+          <div class="project-details">
+
+            <div class="project-meta mono">
+              <span>CREATIVE WEB DESIGN</span>
+              <span class="project-status built">PORTFOLIO</span>
+            </div>
+
+            <h3>Architecture Portfolio</h3>
+
+            <p>
+              A personal architecture portfolio website concept
+              designed to showcase architectural work, sketches,
+              photography and creative projects through a
+              blueprint-inspired visual identity.
+            </p>
+
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>UI Design</span>
+            </div>
+
+          </div>
+
+        </article>
+
       </div>
-      <p class="projects-note mono"><span>↳</span> FIVE PROJECTS. ONE CONTINUOUS LEARNING CURVE.</p>
+
+      <p class="projects-note mono">
+        <span>✳</span>
+        ALWAYS EXPERIMENTING. ALWAYS BUILDING.
+      </p>
+
     </section>
 
+    <!-- CONTACT SECTION -->
     <section class="contact section-shell section-line" id="contact">
-      <div class="contact-orb" aria-hidden="true"></div>
+
+      <div class="contact-orb"></div>
+
       <div class="contact-main reveal">
-        <p class="eyebrow mono">04 / LET'S CONNECT</p>
-        <h2>Have an idea?<br>Let's make it <span>real.</span></h2>
-        <p class="contact-copy">I'm open to opportunities, collaborations and interesting conversations.</p>
-        <a class="contact-link" href="mailto:sadafmadeit@gmail.com">sadafmadeit@gmail.com <span>↗</span></a>
+
+        <p class="eyebrow mono">04 / HAVE A PROJECT IN MIND?</p>
+
+        <h2>
+          Let's make<br>
+          something <span>great.</span>
+        </h2>
+
+        <p class="contact-copy">
+          Have an idea, opportunity or collaboration in mind?
+          I'd love to hear from you.
+        </p>
+
+        <a href="mailto:sadafmadeit@gmail.com" class="contact-link">
+          sadafmadeit@gmail.com <span>↗</span>
+        </a>
+
       </div>
+
       <div class="contact-aside reveal">
-        <span class="aside-label mono">CURRENTLY BASED</span>
-        <strong>Pune, India</strong>
-        <span class="aside-label mono">FOCUS AREAS</span>
-        <p>Frontend Development<br>Creative Editing<br>Digital Experiences</p>
-        <a href="Sadaf_Shaikh_Resume.pdf" download class="resume-small">GET MY RESUME <span>↓</span></a>
+
+        <p class="aside-label mono">GET IN TOUCH</p>
+        <strong>Let's connect.</strong>
+
+        <a href="mailto:sadafmadeit@gmail.com">
+          Email
+        </a>
+
+        <a href="https://www.instagram.com/sadafmade.it/"
+          target="_blank" rel="noopener noreferrer">
+          Instagram ↗
+        </a>
+
+        <a href="https://www.linkedin.com/"
+          target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+
+        <p class="aside-label mono">BASED IN</p>
+        <span>Pune, Maharashtra, India</span>
+
+        <a class="resume-small" href="Sadaf_Shaikh_Resume.pdf" download>
+          DOWNLOAD RESUME <span>↓</span>
+        </a>
+
       </div>
+
     </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
-    <a class="logo" href="#home">SADAF<span>.</span></a>
-    <p class="mono">© <span id="year"></span> SADAF SHAIKH / BUILT WITH INTENTION.</p>
-    <a href="#home" class="back-top mono">BACK TO TOP ↑</a>
+
+    <a href="#home" class="logo">
+      SADAF<span>.</span>
+    </a>
+
+    <p class="mono">
+      © <span id="year">2026</span> SADAF SHAIKH. MADE WITH INTENTION.
+    </p>
+
+    <a href="#home" class="back-top">
+      BACK TO TOP ↑
+    </a>
+
   </footer>
 
+  <!-- JAVASCRIPT -->
   <script src="script.js"></script>
+
+  <!-- LOADER CONTROL -->
+  <script>
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("pageLoader");
+
+      if (loader) {
+        setTimeout(() => {
+          loader.classList.add("is-hidden");
+        }, 900);
+      }
+    });
+  </script>
+
 </body>
 </html>
