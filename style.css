@@ -625,3 +625,12 @@ body.intro-locked { overflow: hidden; }
     transition-duration: .01ms !important;
   }
 }
+/* Full-screen clickable cinematic intro */
+.cinema-intro {
+  cursor: pointer;
+}
+
+.cinema-intro:focus-visible {
+  outline: 2px solid var(--accent, #c5ff45);
+  outline-offset: -8px;
+}
