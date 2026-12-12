@@ -1,4 +1,5 @@
-/* SADAF SHAIKH — CYBER LIME PORTFOLIO + DARK CINEMA INTRO */
+
+/* SADAF SHAIKH — DARK CINEMA / CYBER LIME PORTFOLIO */
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -6,8 +7,6 @@ const navbar = document.querySelector(".navbar");
 const year = document.getElementById("year");
 
 const intro = document.getElementById("cinemaIntro");
-const enterButton = document.getElementById("enterExperience");
-const skipButton = document.getElementById("skipIntro");
 
 /* Cinematic dust particles */
 const particleHost = document.getElementById("cinemaParticles");
@@ -27,9 +26,9 @@ if (particleHost) {
   }
 }
 
-/* Intro transition */
+/* Cinematic intro transition */
 function enterPortfolio() {
-  if (!intro || intro.classList.contains("is-leaving")) return;
+  if (!intro || intro.hidden || intro.classList.contains("is-leaving")) return;
 
   intro.classList.add("is-leaving");
   document.body.classList.remove("intro-locked");
@@ -43,8 +42,23 @@ function enterPortfolio() {
   }, 1200);
 }
 
-enterButton?.addEventListener("click", enterPortfolio);
-skipButton?.addEventListener("click", enterPortfolio);
+/* Click anywhere on the opening screen */
+intro?.addEventListener("click", enterPortfolio);
+
+/* Keyboard accessibility */
+intro?.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    enterPortfolio();
+  }
+});
+
+/* Escape also opens the portfolio */
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && intro && !intro.hidden) {
+    enterPortfolio();
+  }
+});
 
 /* Mobile navigation */
 if (menuToggle && navLinks) {
@@ -97,11 +111,4 @@ if ("IntersectionObserver" in window) {
   });
 }
 
-/* Keyboard support for the opening screen */
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && intro && !intro.hidden) {
-    enterPortfolio();
-  }
-});
-
-console.log("Sadaf Shaikh Portfolio — Dark Cinema / Cyber Lime Edition Loaded.");
+console.log("Sadaf Shaikh Portfolio — Full Screen Cinematic Intro Loaded.");
